@@ -86,7 +86,8 @@ python -m pytest submission/stretch/test_dr_grpo.py -q
 python -m pytest submission/stretch -q
 ```
 
-Lần xác nhận cho bản này: S3 34 test, S4 18 test, tổng **52 passed**.
+Riêng S3 có 34 test và S4 có 18 test, tổng **52 passed**. Khi thêm 11 test
+phân tích S1/S2, lệnh chạy cả `submission/stretch/` có **63 passed**.
 Các test nằm ngoài testpaths mặc định nên cần gọi riêng; `run.py test` và public
 grader vẫn kiểm phần chính. Bonus do giảng viên chấm, không tự cộng vào 81 điểm Auto.
-S1 và S2 chưa thực hiện.
+S1 và S2 có thí nghiệm GPU riêng; xem [GPU_BONUS.md](GPU_BONUS.md) và REPORT mục 6.

@@ -42,13 +42,13 @@ Với paired nhị phân, Var(D)=q−delta² (q là xác suất bất đồng). 
 
 Quyết định run là `ACCEPT_DAPO` theo threshold đã khóa. Chỉ kết luận cấu hình tổng thể trong điều kiện đo; GRPO/DAPO cùng đổi dữ liệu, loss, clip, mask, reward và sampling. Không quy toàn bộ delta cho Clip-Higher.
 
-Đề xuất dev: giữ model revision, seed, 240 ID, prompt, decoding, optimizer và số update của GRPO; chỉ bật epsilon_high=0,28 theo configs/ablation/clip_higher.yaml. Tiếp đó thử riêng online_sampling, đếm nhóm sinh/bỏ/bù, thời gian và token budget. Run DAPO hiện sinh 258 nhóm so với 120 nhóm GRPO, nên cùng update không có nghĩa cùng compute. Lặp nhiều seed và báo compute; đây là đề xuất, chưa khai bonus đã chạy.
+Đã chạy riêng online_sampling ở S2 với seed 22 và cùng 240 ID train_grpo: sinh 281 nhóm so với 120 nhóm baseline; xem REPORT mục 6. Run DAPO gốc sinh 258 nhóm, nên cùng update không có nghĩa cùng compute. Đề xuất tiếp theo trên dev: giữ model revision, seed, 240 ID, prompt, decoding, optimizer và số update của GRPO; chỉ bật epsilon_high=0,28 theo configs/ablation/clip_higher.yaml, rồi so với online_sampling. Lặp nhiều seed và báo thời gian/token budget để kết luận; phần Clip-Higher, đánh giá dev bonus và nhiều seed này chưa thực hiện.
 
 ## 6 · Reward hacking
 
 Reward train tăng chưa đủ vì model có thể tối ưu lỗ hổng verifier. Cảnh báo: FPR yếu cao, weak−C1 tăng trên cùng completion, strict correctness không tăng tương ứng, số rác/footer, nhãn lặp, sai format; kiểm thêm truncation/length nhưng riêng hai metric này không chứng minh hacking.
 
-Hack bank thật: weak FPR=0.625000, C1=0.000000, mẫu số 40 negative (`results/hacking.json`). Inflation DAPO held-out theo họ: {"two_channels": 0.0, "two_sites": 0.0}; chỉ dùng sampled và trung bình đều theo ID. Chênh lệch verifier không mặc nhiên là bằng chứng model cố tình khai thác khi train. Đề xuất đối chứng weak-reward/C1 cùng seed và tập train, đánh giá cả hai bằng strict trên dev; chưa chạy S1.
+Hack bank thật: weak FPR=0.625000, C1=0.000000, mẫu số 40 negative (`results/hacking.json`). Inflation DAPO held-out theo họ: {"two_channels": 0.0, "two_sites": 0.0}; chỉ dùng sampled và trung bình đều theo ID. Chênh lệch verifier không mặc nhiên là bằng chứng model cố tình khai thác khi train. Đã chạy S1: raw train weak có weak−C1=38/960, baseline GRPO C1 là 3/960 (`submission/stretch/s1_s2_summary.json`); weak cũng bỏ thưởng format nên chưa cô lập tác dụng verifier. S2 online sampling có 161 nhóm sinh thêm, 161 nhóm bị bỏ, 19 signal chọn từ vòng sau và 67 fallback zero-std. Đây là số đo train/candidate, không phải dev. Thí nghiệm tiếp theo nên giữ nguyên format reward, chỉ thay verifier, chạy nhiều seed và chấm cả hai bằng C1 trên dev; chưa chạy đối chứng bổ sung đó.
 
 ## 7 · Khi nào dùng RLVR, SFT, DPO?
 
@@ -60,6 +60,6 @@ Lab có đáp số nguyên kiểm được nên RLVR phù hợp, C1 kiểm cả 
 
 ## Khai báo AI
 
-Đã dùng OpenAI Codex để đọc yêu cầu/code, hỗ trợ viết code CPU CP1–CP5, bổ sung test, thiết lập môi trường, thao tác Kaggle chạy GPU, tải/kiểm bằng chứng, phân tích dev, chọn ngưỡng thí nghiệm, khóa protocol và soạn báo cáo/phản tư. Với bonus S3/S4, Codex hỗ trợ chọn hợp đồng JSON, viết verifier/test, đối chiếu tài liệu TRL về Dr. GRPO, lập ví dụ tính tay, viết code normalization/test và bổ sung báo cáo. Đây là bản có hỗ trợ AI; học viên cần tự đọc, kiểm lại, giải thích được mọi phần trước khi nộp. Không khai học viên đã tự xác nhận khi chưa có xác nhận đó.
+Đã dùng OpenAI Codex để đọc yêu cầu/code, hỗ trợ viết code CPU CP1–CP5, bổ sung test, thiết lập môi trường, thao tác Kaggle chạy GPU, tải/kiểm bằng chứng, phân tích dev, chọn ngưỡng thí nghiệm, khóa protocol và soạn báo cáo/phản tư. Với bonus S3/S4, Codex hỗ trợ chọn hợp đồng JSON, viết verifier/test, đối chiếu tài liệu TRL về Dr. GRPO, lập ví dụ tính tay, viết code normalization/test và bổ sung báo cáo. Với S1/S2, Codex hỗ trợ thao tác Kaggle chạy hai thí nghiệm, tải và kiểm hash artifact, viết/test mã chấm lại và replay sampling, phân tích log/raw và cập nhật báo cáo. Đây là bản có hỗ trợ AI; học viên cần tự đọc, kiểm lại, giải thích được mọi phần trước khi nộp. Không khai học viên đã tự xác nhận khi chưa có xác nhận đó.
 
 Cách kiểm trong phiên: checkpoint/public test sau từng phần; hash frozen/allowlist; trace tính lại reward/advantage từ rollout thật; protocol commit trước held-out; chấm lại coverage/raw completions và acceptance; test schema/biên số/state transition; tự chấm công khai và submit-check. Không hard-code fixture/ID, sửa frozen hay bịa số liệu/log/completion. Các phép tính cỡ mẫu ghi rõ giả định. Kết quả Auto không thay hidden test hoặc chấm Manual.

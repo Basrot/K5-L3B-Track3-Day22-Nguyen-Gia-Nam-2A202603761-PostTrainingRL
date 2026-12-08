@@ -1,0 +1,17 @@
+{
+  "adapters/abl_online_sampling/grpo/README.md": "2bc68f40b5912527198085e60a6c5e124883fbafed1dfa9548ef532a745261c2",
+  "adapters/abl_online_sampling/grpo/adapter_config.json": "b5e3abf486935c255cf5fc2e619f49c40f44c72347da545e62d2a0eea7924d4f",
+  "adapters/abl_online_sampling/grpo/adapter_model.safetensors": "73d188b6fae8ee74942f76ae89b1483cea5d4e6ac81691575eb6cadf1b4fb940",
+  "adapters/extra-weak/weak/README.md": "2bc68f40b5912527198085e60a6c5e124883fbafed1dfa9548ef532a745261c2",
+  "adapters/extra-weak/weak/adapter_config.json": "84feadccdc25b91df3197a3727079dbe69681bf8cfdc05003d93759adda100f1",
+  "adapters/extra-weak/weak/adapter_model.safetensors": "dbc85bc2dc56bee795b33b80419013754a307d8c6497760eac9ce1c30bbe9291",
+  "results/abl_online_sampling/grpo_log.jsonl": "ecb90d71679987546ee04c4fe5c9117aba3b3c097b1c77d12e271e7f0b608024",
+  "results/abl_online_sampling/grpo_rollouts.jsonl": "0bd7ffe0a5978a9af3e9344472ecfbf5ded8de3e6f13be757e96ead214c05ecb",
+  "results/abl_online_sampling/manifest.json": "72188caaec54e12e96ecafe01fdea8500b3e83a87c8026e306954fc0c118221a",
+  "results/extra-weak/manifest.json": "4993e87760b737dd2647747060b9d45d3b0827a939513542800b48c740ad43a4",
+  "results/extra-weak/weak_log.jsonl": "b47f87ff08e22291deacf0193b007ae53669111da10688dd00343ddda0fd6dd6",
+  "results/extra-weak/weak_rollouts.jsonl": "5dd1195cf9b5044a43115119a0acad5c8e0851efdedb3850c75e170f44d70afa",
+  "submission/stretch/gpu_runs/abl_online_sampling.console.txt": "cd65e75fcb5ebd610bb5976ef6ff93012e5a2ef7d2fd9290dcd4e4bc39cc6748",
+  "submission/stretch/gpu_runs/commands.json": "60c230c110bf885de8d2cfc0622f4eafdc1f5218ab230f330cddc157144690b8",
+  "submission/stretch/gpu_runs/extra-weak.console.txt": "8a5cb32e06d203fc539f5e94cdffe5363ca1bb54165783dc5baae9bf2e522905"
+}

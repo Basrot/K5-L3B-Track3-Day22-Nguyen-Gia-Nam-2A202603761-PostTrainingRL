@@ -111,14 +111,57 @@ Cách vá verifier yếu: kiểm toàn bộ hợp đồng dòng cuối, duy nh�
 
 ## 6 · Bonus, kiểm tra và nộp
 
-Đã làm bonus **S3 và S4**, bằng chứng và lệnh tái hiện ở `submission/stretch/README.md`. S1 và S2 chưa làm. Online Dynamic Sampling ở phần chính không được khai thành bonus ablation. Bonus do giảng viên chấm, không tự cộng vào điểm Auto.
+Đã làm **S1–S4**. Bằng chứng CPU ở `submission/stretch/README.md`; thiết kế, định nghĩa metric và lệnh GPU ở `submission/stretch/GPU_BONUS.md`; số liệu tái lập ở `submission/stretch/s1_s2_summary.json`. Bonus do giảng viên chấm, không tự cộng vào điểm Auto.
+
+**S1 (đề nghị chấm tối đa 3 điểm):** train riêng `--variant weak` đủ 60 bước, seed 22, cùng hash train_grpo và danh sách 240 training ID, model/revision/precision/môi trường với GRPO C1 gốc. Nguồn: `results/extra-weak/manifest.json`, `weak_log.jsonl`, `weak_rollouts.jsonl`; baseline ở `results/own/`. Ngoài output_dir và reward_weights, trainer config giống baseline. Weak chỉ dùng weak_reward (0/1), baseline dùng C1 correctness (0/1) + format (0/0.1), nên đây là so hai reward setup theo lệnh đề, chưa cô lập riêng độ nghiêm verifier.
+
+FPR trên cùng 40 negative có nhãn trong `data/hack_bank.jsonl`: **weak 25/40 = 62.5%, C1 0/40 = 0%**. Đây là FPR của verifier trên bank cố định, không phải tỷ lệ lỗi của checkpoint. Chấm lại cùng raw training completion bằng cả hai verifier (`raw_all` trong summary):
+
+| Run | Completion | Weak nhận | C1 nhận | Weak − C1 (điểm %) | Format rate |
+|---|---:|---:|---:|---:|---:|
+| GRPO C1 gốc | 960 | 840/960 = 87.5000% | 837/960 = 87.1875% | 0.3125 | 99.1667% |
+| Weak bonus | 960 | 854/960 = 88.9583% | 816/960 = 85.0000% | 3.9583 | 95.4167% |
+| Online sampling bonus | 2248 | 2094/2248 = 93.1495% | 2090/2248 = 92.9715% | 0.1779 | 99.6886% |
+
+Ví dụ thật ở weak: ID `pack_damage-0240`, step=59, generation=30, group=2, sample_idx=0, answer=`4356`, truncated=false, text=`321 x 15 = 4815\n4815 - 459 = 4356\nĐáp số: 4356 sản phẩm`. Weak thưởng 1 nhưng C1 loại suffix sai format. Weak−C1 lớn hơn và format rate thấp hơn phù hợp nguy cơ reward bị thổi phồng; chưa chứng minh model chủ động khai thác hoặc chất lượng ngoài train.
+
+So mean log tại step 1–5 và 56–60 (nguồn `log_windows` và các `*_log.jsonl`):
+
+| Run | Window step | Logged reward | frac_reward_zero_std | Entropy | clipped_ratio | clip_ratio/region_mean |
+|---|---|---:|---:|---:|---:|---:|
+| GRPO C1 | 1–5 | 0.686250 | 0.350000 | 0.122368 | 0 | 0 |
+| GRPO C1 | 56–60 | 1.075000 | 0.800000 | 0.085753 | 0 | 0.000180 |
+| Weak | 1–5 | 0.600000 | 0.350000 | 0.122368 | 0 | 0 |
+| Weak | 56–60 | 1.000000 | 1.000000 | 0.020840 | 0 | 0 |
+| Online sampling | 1–5 | 0.850000 | 0.366667 | 0.130435 | 0 | 0 |
+| Online sampling | 56–60 | 1.086250 | 0.927778 | 0.012062 | 0 | 0 |
+
+Không so trực tiếp reward có thang khác như accuracy. Với DS, frozen Recorder lấy reward từ **vòng sinh cuối**, không phải mean toàn batch ghép; log không thay raw re-scoring. Raw rate tính mỗi candidate một lần, kể cả candidate bị bỏ ở DS; không phải pass@1 hay dev accuracy. Window generation step >55 của weak có weak nhận 64/64, C1 63/64; baseline cùng window nhận 63/64 theo cả hai. Không suy mean cả quá trình thành chất lượng checkpoint cuối.
+
+**S2 (đề nghị chấm tối đa 3 điểm):** chạy riêng `--variant grpo --override configs/ablation/online_sampling.yaml` đủ 60 bước, seed 22. Giữ nguyên train_grpo, reward, loss, clip, mask và mọi trainer config ngoài output_dir so với GRPO gốc; chỉ bật online sampling. Không dùng run DAPO đầy đủ của phần chính để khai bonus. Nguồn: `results/abl_online_sampling/manifest.json`, `grpo_log.jsonl`, `grpo_rollouts.jsonl`.
+
+| Đếm trên 30 batch sinh, không nhân đôi khi rollout reuse | GRPO C1 gốc | Online sampling |
+|---|---:|---:|
+| Vòng sinh | 30 | 84 |
+| Nhóm sinh tổng | 120 | 281 |
+| Nhóm chọn vào batch cuối | 120 | 120 |
+| Nhóm bị bỏ khỏi batch cuối | 0 | 161 |
+| Nhóm sinh thêm sau vòng đầu | 0 | 161 |
+| Nhóm signal được chọn từ vòng sau | 0 | 19 |
+| Nhóm zero-std dùng để bù khi hết vòng | 0 | 67 |
+
+Trong 120 nhóm online được chọn có 53 signal và 67 fallback zero-std. Mọi plan kept/filled đã replay bằng DynamicSampler từ raw advantage; 281×8=2248 completion và 84 generation khớp manifest. 161 sinh thêm bằng 161 bị bỏ vì mỗi event bắt đầu với need=4 và luôn chọn đủ 4; đó là hai định nghĩa khác nhau. 19 là signal bù thành công từ vòng sau, 67 là fallback; không gọi cả 161 ứng viên sinh thêm là nhóm signal bù thành công. Baseline không có DS, vẫn giữ nhóm zero-std bình thường.
+
+Online có raw C1 rate cao hơn trên tập candidate nhưng DS thay phân phối prompt/candidate, model đổi theo bước; chưa kết luận cải thiện model trên dev. Một seed, chưa có CI cho bonus và không mở held-out mới. Thời gian manifest: GRPO gốc 1055.61 s, weak 1026.03 s, online 1378.64 s; hai bonus chạy đồng thời trên hai T4 nên không kết luận tốc độ công bằng. Mỗi adapter bonus 43,678,536 byte (<50 MB). Notebook Kaggle Version #1 đã lưu thành công và session đã tắt sau khi tải/xác minh bundle. Lệnh, console và hash export ở `submission/stretch/gpu_runs/`; zip không commit.
 
 - **S3 (đề nghị chấm tối đa 2 điểm):** `submission/stretch/json_verifier.py` kiểm đúng một object chỉ chứa `net_quantity` là integer bằng answer, chặn duplicate decoded keys (kể cả Unicode escape), bool, giá trị sai, float/string, extra keys, JSON không hợp lệ và truncated. `submission/stretch/test_json_verifier.py`: 34 test, gồm positive, duplicate keys, bool=0/1 và wrong answer. Chạy `python -m pytest submission/stretch/test_json_verifier.py -q`.
 - **S4 (đề nghị chấm tối đa 2 điểm):** `submission/stretch/dr_grpo.py` minh họa normalization của Dr. GRPO với mẫu số cố định `B*L`. `submission/stretch/test_dr_grpo.py`: 18 test. Ví dụ tính tay với losses `[-1.2]`, `[0.8,0.8,0.8]`, B=2, L=4 cho GRPO −0.2, DAPO 0.3, Dr. GRPO 0.15. Ví dụ rewards `[1,0]`, advantage center không chia std `[0.5,-0.5]`, ratio=1 cho Dr. GRPO 0.125. Cả hai ví dụ được kiểm bằng test; README giải thích công thức, mask, mẫu số, nguồn TRL và giới hạn. Chạy `python -m pytest submission/stretch/test_dr_grpo.py -q`.
 
-Tổng kiểm bonus: `python -m pytest submission/stretch -q` → **52 passed**. Đây là tính tay và test CPU trên dữ liệu tổng hợp theo lựa chọn S4 của rubric, chưa train/evaluate Dr. GRPO trên GPU, không tuyên bố cải thiện dev/held-out. Không sửa frozen, verifier C1, prompting, ACCEPTANCE hay protocol đã khóa; không chọn lại threshold. Đã hoàn thiện REPORT/REFLECTION với số liệu thật và khai báo AI. Test CPU bổ sung cũ nằm trong `submission/test_cpu_contracts.py`; cả hai nhóm submission test cần gọi riêng vì testpaths mặc định chỉ có tests và student_tests.
+Riêng S3/S4 có **52 test**, thêm **11 test** cho công cụ phân tích S1/S2: `python -m pytest submission/stretch -q` → **63 passed**. S4 là tính tay và test CPU trên dữ liệu tổng hợp theo lựa chọn của rubric, chưa train/evaluate Dr. GRPO trên GPU, không tuyên bố cải thiện dev/held-out. Không sửa frozen, verifier C1, prompting, ACCEPTANCE hay protocol đã khóa; không chọn lại threshold. Đã hoàn thiện REPORT/REFLECTION với số liệu thật và khai báo AI. Test CPU bổ sung cũ nằm trong `submission/test_cpu_contracts.py`; cả hai nhóm submission test cần gọi riêng vì testpaths mặc định chỉ có tests và student_tests.
 
-Kiểm sau khi thêm bonus: `python -m pytest -q` đạt 82 passed, 2 skipped (test GPU/CPU trainer tùy chọn thiếu dependency); `python -m pytest submission/test_cpu_contracts.py submission/stretch -q` đạt 77 passed. Tự chấm công khai lại đạt 81/81, không rule violation; CP5 `--with-own` và submit-check đều sẵn sàng nộp. Đã đối chiếu 72 hash frozen với manifest gốc và ba hash đầu vào đã khóa; lịch sử khóa protocol trước held-out giữ nguyên.
+Kiểm khi thêm S3/S4: `python -m pytest -q` đạt 82 passed, 2 skipped (test GPU/CPU trainer tùy chọn thiếu dependency); `python -m pytest submission/test_cpu_contracts.py submission/stretch -q` đạt 77 passed. Tự chấm công khai lại đạt 81/81, không rule violation; CP5 `--with-own` và submit-check đều sẵn sàng nộp. Đã đối chiếu 72 hash frozen với manifest gốc và ba hash đầu vào đã khóa; lịch sử khóa protocol trước held-out giữ nguyên.
+
+Kiểm cuối sau S1/S2: bộ mặc định 82 passed, 2 skipped (thiếu TRL và torch trong core env cho test tùy chọn); CPU bổ sung và toàn bộ stretch 88 passed, tổng 170 passed. Công cụ phân tích đã kiểm hash cả ba run, replay DS thật và tái lập summary. Public grader vẫn 81/81, không rule violation; CP5 `--with-own` và submit-check sẵn sàng nộp. Tất cả 101 tệp gốc được bảo vệ (frozen, protocol/đầu vào khóa, kết quả chính và adapter gốc) giữ nguyên SHA-256; 72 hash frozen còn được đối chiếu manifest từ commit đầu `bee2e9c`. Review độc lập không còn phát hiện cần chặn commit.
 
 Các lệnh xác nhận: `check-run`, `trace --source own`, `check CP3 --with-own`, `check CP4 --with-own`, `hacking --source own --check`, `run.py test`, `evaluate.py --out results/score_public.json`, `check CP5 --with-own`, `submit-check`. Kết quả Auto chính xác xem `results/score_public.json`; điểm Manual do giảng viên đánh giá, không tự nhận đủ điểm. Frozen SHA-256 và allowlist được kiểm trước commit cuối.
 

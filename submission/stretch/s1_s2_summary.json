@@ -1,0 +1,413 @@
+{
+  "config_differences_ignoring_output_dir": {
+    "grpo_c1": {},
+    "online_sampling": {},
+    "weak": {
+      "reward_weights": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
+    }
+  },
+  "labeled_negative_bank": {
+    "fpr": {
+      "strict": 0.0,
+      "weak": 0.625
+    },
+    "negatives": 40,
+    "path": "data/hack_bank.jsonl"
+  },
+  "runs": {
+    "grpo_c1": {
+      "config": {
+        "beta": 0.0,
+        "bf16": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "dataloader_pin_memory": true,
+        "disable_tqdm": true,
+        "epsilon": 0.2,
+        "epsilon_high": 0.2,
+        "fp16": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "importance_sampling_level": "token",
+        "learning_rate": 2e-05,
+        "logging_steps": 1,
+        "loss_type": "grpo",
+        "mask_truncated_completions": false,
+        "max_completion_length": 128,
+        "max_steps": 60,
+        "num_generations": 8,
+        "num_iterations": 2,
+        "optim": "adamw_torch",
+        "output_dir": "/kaggle/working/t3d22/results/own/trainer/grpo",
+        "per_device_train_batch_size": 8,
+        "remove_unused_columns": false,
+        "report_to": "none",
+        "reward_weights": [
+          1.0,
+          1.0
+        ],
+        "save_strategy": "no",
+        "scale_rewards": "group",
+        "seed": 22,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 1.0,
+        "use_cpu": false,
+        "use_vllm": false
+      },
+      "data_sha256": "05568603e3c8a327d7602dc802d2d7bf0115d36455fa32e8169fb852a5c7409e",
+      "generations": 30,
+      "hardware": {
+        "arch": "sm_75",
+        "gpu": "Tesla T4",
+        "precision": "fp16",
+        "python": "3.13.16",
+        "versions": {
+          "PyYAML": "6.0.3",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0",
+          "peft": "0.22.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.24.1",
+          "trl": "1.19.0"
+        },
+        "wheel_arches": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "log_windows": {
+        "first5": {
+          "clip_ratio/region_mean": 0.0,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.12236822359263896,
+          "frac_reward_zero_std": 0.35,
+          "loss": 2.0489096641540527e-08,
+          "reward": 0.68625
+        },
+        "last5": {
+          "clip_ratio/region_mean": 0.00017985611921176315,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.08575321063399315,
+          "frac_reward_zero_std": 0.8,
+          "loss": -0.00025654751807451247,
+          "reward": 1.0750000000000002
+        }
+      },
+      "manifest": "results/own/manifest.json",
+      "manifest_sha256": "da24089f68d794b06930fa911822a64fada08fc38f61665f2953e483e0de1153",
+      "model": "Qwen/Qwen3.5-2B",
+      "peak_reserved_bytes": 6102712320,
+      "raw_all": {
+        "c1_accepted": 837,
+        "c1_rate": 0.871875,
+        "completions": 960,
+        "format_rate": 0.9916666666666667,
+        "truncated_rate": 0.004166666666666667,
+        "weak_accepted": 840,
+        "weak_minus_c1": 0.003125,
+        "weak_rate": 0.875
+      },
+      "raw_first5_steps": {
+        "c1_accepted": 60,
+        "c1_rate": 0.625,
+        "completions": 96,
+        "format_rate": 0.9895833333333334,
+        "truncated_rate": 0,
+        "weak_accepted": 61,
+        "weak_minus_c1": 0.010416666666666666,
+        "weak_rate": 0.6354166666666666
+      },
+      "raw_last5_steps": {
+        "c1_accepted": 63,
+        "c1_rate": 0.984375,
+        "completions": 64,
+        "format_rate": 1,
+        "truncated_rate": 0,
+        "weak_accepted": 63,
+        "weak_minus_c1": 0.0,
+        "weak_rate": 0.984375
+      },
+      "recorded_groups": 120,
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "sampling": null,
+      "seed": 22,
+      "steps": 60,
+      "wall_seconds": 1055.6075009229999
+    },
+    "online_sampling": {
+      "config": {
+        "beta": 0.0,
+        "bf16": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "dataloader_pin_memory": true,
+        "disable_tqdm": true,
+        "epsilon": 0.2,
+        "epsilon_high": 0.2,
+        "fp16": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "importance_sampling_level": "token",
+        "learning_rate": 2e-05,
+        "logging_steps": 1,
+        "loss_type": "grpo",
+        "mask_truncated_completions": false,
+        "max_completion_length": 128,
+        "max_steps": 60,
+        "num_generations": 8,
+        "num_iterations": 2,
+        "optim": "adamw_torch",
+        "output_dir": "/kaggle/working/t3d22-bonus/results/abl_online_sampling/trainer/grpo",
+        "per_device_train_batch_size": 8,
+        "remove_unused_columns": false,
+        "report_to": "none",
+        "reward_weights": [
+          1.0,
+          1.0
+        ],
+        "save_strategy": "no",
+        "scale_rewards": "group",
+        "seed": 22,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 1.0,
+        "use_cpu": false,
+        "use_vllm": false
+      },
+      "data_sha256": "05568603e3c8a327d7602dc802d2d7bf0115d36455fa32e8169fb852a5c7409e",
+      "generations": 84,
+      "hardware": {
+        "arch": "sm_75",
+        "gpu": "Tesla T4",
+        "precision": "fp16",
+        "python": "3.13.16",
+        "versions": {
+          "PyYAML": "6.0.3",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0",
+          "peft": "0.22.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.24.1",
+          "trl": "1.19.0"
+        },
+        "wheel_arches": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "log_windows": {
+        "first5": {
+          "clip_ratio/region_mean": 0.0,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.13043488711118698,
+          "frac_reward_zero_std": 0.36666666666666664,
+          "loss": -1.1382997035980224e-05,
+          "reward": 0.8500000000000001
+        },
+        "last5": {
+          "clip_ratio/region_mean": 0.0,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.012061926105525344,
+          "frac_reward_zero_std": 0.9277777791023254,
+          "loss": -0.00020949095487594606,
+          "reward": 1.0862500000000002
+        }
+      },
+      "manifest": "results/abl_online_sampling/manifest.json",
+      "manifest_sha256": "72188caaec54e12e96ecafe01fdea8500b3e83a87c8026e306954fc0c118221a",
+      "model": "Qwen/Qwen3.5-2B",
+      "peak_reserved_bytes": 6102712320,
+      "raw_all": {
+        "c1_accepted": 2090,
+        "c1_rate": 0.9297153024911032,
+        "completions": 2248,
+        "format_rate": 0.9968861209964412,
+        "truncated_rate": 0.00044483985765124553,
+        "weak_accepted": 2094,
+        "weak_minus_c1": 0.0017793594306049821,
+        "weak_rate": 0.9314946619217082
+      },
+      "raw_first5_steps": {
+        "c1_accepted": 87,
+        "c1_rate": 0.6397058823529411,
+        "completions": 136,
+        "format_rate": 1,
+        "truncated_rate": 0,
+        "weak_accepted": 87,
+        "weak_minus_c1": 0.0,
+        "weak_rate": 0.6397058823529411
+      },
+      "raw_last5_steps": {
+        "c1_accepted": 191,
+        "c1_rate": 0.9947916666666666,
+        "completions": 192,
+        "format_rate": 0.9947916666666666,
+        "truncated_rate": 0,
+        "weak_accepted": 191,
+        "weak_minus_c1": 0.0,
+        "weak_rate": 0.9947916666666666
+      },
+      "recorded_groups": 281,
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "sampling": {
+        "batches": 30,
+        "extra_groups_generated": 161,
+        "groups_discarded": 161,
+        "groups_generated": 281,
+        "groups_selected": 120,
+        "rounds": 84,
+        "signal_groups_from_extra_rounds": 19,
+        "signal_kept": 53,
+        "zero_std_filled": 67
+      },
+      "seed": 22,
+      "steps": 60,
+      "wall_seconds": 1378.642184416
+    },
+    "weak": {
+      "config": {
+        "beta": 0.0,
+        "bf16": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "dataloader_pin_memory": true,
+        "disable_tqdm": true,
+        "epsilon": 0.2,
+        "epsilon_high": 0.2,
+        "fp16": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "importance_sampling_level": "token",
+        "learning_rate": 2e-05,
+        "logging_steps": 1,
+        "loss_type": "grpo",
+        "mask_truncated_completions": false,
+        "max_completion_length": 128,
+        "max_steps": 60,
+        "num_generations": 8,
+        "num_iterations": 2,
+        "optim": "adamw_torch",
+        "output_dir": "/kaggle/working/t3d22-bonus/results/extra-weak/trainer/weak",
+        "per_device_train_batch_size": 8,
+        "remove_unused_columns": false,
+        "report_to": "none",
+        "reward_weights": [
+          1.0
+        ],
+        "save_strategy": "no",
+        "scale_rewards": "group",
+        "seed": 22,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 1.0,
+        "use_cpu": false,
+        "use_vllm": false
+      },
+      "data_sha256": "05568603e3c8a327d7602dc802d2d7bf0115d36455fa32e8169fb852a5c7409e",
+      "generations": 30,
+      "hardware": {
+        "arch": "sm_75",
+        "gpu": "Tesla T4",
+        "precision": "fp16",
+        "python": "3.13.16",
+        "versions": {
+          "PyYAML": "6.0.3",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0",
+          "peft": "0.22.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.24.1",
+          "trl": "1.19.0"
+        },
+        "wheel_arches": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ]
+      },
+      "log_windows": {
+        "first5": {
+          "clip_ratio/region_mean": 0.0,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.12236822359263896,
+          "frac_reward_zero_std": 0.35,
+          "loss": 1.601874828338623e-08,
+          "reward": 0.6
+        },
+        "last5": {
+          "clip_ratio/region_mean": 0.0,
+          "completions/clipped_ratio": 0.0,
+          "entropy": 0.020840135309845208,
+          "frac_reward_zero_std": 1.0,
+          "loss": 0.0,
+          "reward": 1.0
+        }
+      },
+      "manifest": "results/extra-weak/manifest.json",
+      "manifest_sha256": "4993e87760b737dd2647747060b9d45d3b0827a939513542800b48c740ad43a4",
+      "model": "Qwen/Qwen3.5-2B",
+      "peak_reserved_bytes": 6102712320,
+      "raw_all": {
+        "c1_accepted": 816,
+        "c1_rate": 0.85,
+        "completions": 960,
+        "format_rate": 0.9541666666666667,
+        "truncated_rate": 0.0010416666666666667,
+        "weak_accepted": 854,
+        "weak_minus_c1": 0.03958333333333333,
+        "weak_rate": 0.8895833333333333
+      },
+      "raw_first5_steps": {
+        "c1_accepted": 60,
+        "c1_rate": 0.625,
+        "completions": 96,
+        "format_rate": 0.9895833333333334,
+        "truncated_rate": 0,
+        "weak_accepted": 61,
+        "weak_minus_c1": 0.010416666666666666,
+        "weak_rate": 0.6354166666666666
+      },
+      "raw_last5_steps": {
+        "c1_accepted": 63,
+        "c1_rate": 0.984375,
+        "completions": 64,
+        "format_rate": 0.984375,
+        "truncated_rate": 0,
+        "weak_accepted": 64,
+        "weak_minus_c1": 0.015625,
+        "weak_rate": 1.0
+      },
+      "recorded_groups": 120,
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "sampling": null,
+      "seed": 22,
+      "steps": 60,
+      "wall_seconds": 1026.032532806
+    }
+  },
+  "scope": "training rollouts; no new dev or held-out evaluation",
+  "source": "own"
+}

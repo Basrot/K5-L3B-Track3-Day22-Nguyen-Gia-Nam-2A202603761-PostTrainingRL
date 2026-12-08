@@ -1,0 +1,55 @@
+{
+  "repo_commit": "5f832c0d92f139d2ef10bd71ba7422a0e3cbb001",
+  "commands": [
+    {
+      "label": "extra-weak",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "gpu.run",
+        "--action",
+        "train",
+        "--variant",
+        "weak",
+        "--precision",
+        "fp16",
+        "--seed",
+        "22",
+        "--steps",
+        "60",
+        "--run-dir",
+        "/kaggle/working/t3d22-bonus/results/extra-weak",
+        "--adapter-dir",
+        "/kaggle/working/t3d22-bonus/adapters/extra-weak"
+      ],
+      "cuda_visible_devices": "0",
+      "pid": 178
+    },
+    {
+      "label": "abl_online_sampling",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "gpu.run",
+        "--action",
+        "train",
+        "--variant",
+        "grpo",
+        "--precision",
+        "fp16",
+        "--seed",
+        "22",
+        "--steps",
+        "60",
+        "--run-dir",
+        "/kaggle/working/t3d22-bonus/results/abl_online_sampling",
+        "--adapter-dir",
+        "/kaggle/working/t3d22-bonus/adapters/abl_online_sampling",
+        "--override",
+        "configs/ablation/online_sampling.yaml"
+      ],
+      "cuda_visible_devices": "1",
+      "pid": 179
+    }
+  ]
+}
