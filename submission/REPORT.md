@@ -115,4 +115,4 @@ Không làm bonus S1–S4. Online Dynamic Sampling ở phần chính không đư
 
 Các lệnh xác nhận: `check-run`, `trace --source own`, `check CP3 --with-own`, `check CP4 --with-own`, `hacking --source own --check`, `run.py test`, `evaluate.py --out results/score_public.json`, `check CP5 --with-own`, `submit-check`. Kết quả Auto chính xác xem `results/score_public.json`; điểm Manual do giảng viên đánh giá, không tự nhận đủ điểm. Frozen SHA-256 và allowlist được kiểm trước commit cuối.
 
-Phải đưa kết quả về main bằng merge giữ lịch sử trước khi nộp fork public lên LMS. Báo cáo không khẳng định đã merge main hoặc nộp LMS khi người dùng chưa yêu cầu.
+Đã đưa kết quả về `main` bằng merge commit `0655fdf`, giữ nguyên các commit `611c8f1` (khóa protocol) và `dff6d02` (đánh giá held-out), không squash hoặc rebase lịch sử. Học viên cần tự nộp link fork public lên LMS; chưa thực hiện nộp LMS.
