@@ -132,6 +132,7 @@ def build_splits(rows: list[dict], heldout_families: tuple[str, ...]) -> dict[st
         if (not isinstance(row, dict)
                 or any(not isinstance(row.get(k), str) or not row[k] for k in ('id', 'family'))
                 or not isinstance(row.get('expr'), str)
+            or not isinstance(row.get('split'), str)
                 or row.get('split') not in priority
                 or not isinstance(row.get('prompt'), list)
                 or not row['prompt']

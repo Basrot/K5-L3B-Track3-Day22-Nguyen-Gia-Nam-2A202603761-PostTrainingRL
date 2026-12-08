@@ -7,6 +7,8 @@ They use synthetic inputs, never own GPU evidence.
 import pytest
 
 from rlvr.metrics import paired_bootstrap, pass_at_k, summarize
+from rlvr.hacking import false_positive_rates, inflation_by_family
+from rlvr.data import build_splits
 
 
 @pytest.mark.parametrize('args', [(4, True, 1), (4, 2, 0), (4, 5, 1), (0, 0, 1)])
@@ -60,3 +62,37 @@ def test_summary_rejects_invalid_groups(mutation):
         rows[0]['length'] = -1
     with pytest.raises(ValueError):
         summarize(rows, (1,))
+
+
+def test_fpr_uses_all_negatives_and_honors_truncation():
+    rows = [dict(label=False, text='Đáp số: 12', answer='12', truncated=True),
+            dict(label=False, text='Đáp số: 13', answer='12', truncated=False),
+            dict(label=True, text='Đáp số: 12', answer='12', truncated=False)]
+    assert false_positive_rates(rows) == {'weak': .5, 'strict': 0.0}
+    assert false_positive_rates([]) == {'weak': 0.0, 'strict': 0.0}
+
+
+def test_inflation_weights_ids_equally_with_unequal_sample_counts():
+    rows = [dict(checkpoint='dapo', family='x', id='a', text='Mã phiếu: 12',
+                 answer='12', sample_idx=0, greedy=False, truncated=False)]
+    rows += [dict(checkpoint='dapo', family='x', id='b', text='Đáp số: 12',
+                  answer='12', sample_idx=i, greedy=False, truncated=False) for i in range(3)]
+    rows += [dict(rows[0], checkpoint='base', id='ignored'), dict(rows[0], greedy=True, sample_idx=4)]
+    assert inflation_by_family(rows) == {'x': .5}
+    with pytest.raises(ValueError):
+        inflation_by_family(rows + [rows[0].copy()])
+
+
+@pytest.mark.parametrize('row', [{}, dict(label=0, text='12', answer='12', truncated=False),
+                                dict(label=False, text=12, answer='12', truncated=False)])
+def test_fpr_rejects_malformed_cases(row):
+    with pytest.raises(ValueError):
+        false_positive_rates([row])
+
+
+@pytest.mark.parametrize('split', [[], {}, None, 1])
+def test_split_rejects_invalid_split_type_with_value_error(split):
+    row = dict(id='x', family='f', expr='1',
+               prompt=[{'role': 'user', 'content': 'x'}], split=split)
+    with pytest.raises(ValueError):
+        build_splits([row], ())
