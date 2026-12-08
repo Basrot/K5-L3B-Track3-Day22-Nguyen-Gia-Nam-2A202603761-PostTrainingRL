@@ -10,7 +10,7 @@ Log thật: GRPO zero-std first5=0.3500, last5=0.8000; DAPO first5=0.0250, last5
 
 Trên cùng held-out, gộp 4 sampled + 1 greedy mỗi prompt, đặt F là sự kiện đạt format C1 theo `parse_final_line(text) is not None`. F chưa loại truncated, đúng với trường `formatted` và format rate của runner. Correctness vẫn dùng verifier C1 đầy đủ và cờ truncated. P(đúng | F)=đúng trong nhóm formatted/số formatted:
 
-| Checkpoint | Đúng trong nhóm đạt format | Đạt format / toàn bộ | P(đúng có kiểm truncated | F) |
+| Checkpoint | Đúng trong nhóm đạt format | Đạt format / toàn bộ | P(đúng có kiểm truncated \| F) |
 |---|---|---|---|
 | base | 538 | 996/1000 | 54.0161% |
 | grpo | 884 | 962/1000 | 91.8919% |
