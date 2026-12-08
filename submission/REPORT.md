@@ -111,7 +111,14 @@ Cách vá verifier yếu: kiểm toàn bộ hợp đồng dòng cuối, duy nh�
 
 ## 6 · Bonus, kiểm tra và nộp
 
-Không làm bonus S1–S4. Online Dynamic Sampling ở phần chính không được khai thành bonus ablation. Đã hoàn thiện REPORT/REFLECTION với số liệu thật và khai báo AI. Test bổ sung nằm trong `submission/test_cpu_contracts.py`, gọi riêng vì testpaths mặc định chỉ có tests và student_tests.
+Đã làm bonus **S3 và S4**, bằng chứng và lệnh tái hiện ở `submission/stretch/README.md`. S1 và S2 chưa làm. Online Dynamic Sampling ở phần chính không được khai thành bonus ablation. Bonus do giảng viên chấm, không tự cộng vào điểm Auto.
+
+- **S3 (đề nghị chấm tối đa 2 điểm):** `submission/stretch/json_verifier.py` kiểm đúng một object chỉ chứa `net_quantity` là integer bằng answer, chặn duplicate decoded keys (kể cả Unicode escape), bool, giá trị sai, float/string, extra keys, JSON không hợp lệ và truncated. `submission/stretch/test_json_verifier.py`: 34 test, gồm positive, duplicate keys, bool=0/1 và wrong answer. Chạy `python -m pytest submission/stretch/test_json_verifier.py -q`.
+- **S4 (đề nghị chấm tối đa 2 điểm):** `submission/stretch/dr_grpo.py` minh họa normalization của Dr. GRPO với mẫu số cố định `B*L`. `submission/stretch/test_dr_grpo.py`: 18 test. Ví dụ tính tay với losses `[-1.2]`, `[0.8,0.8,0.8]`, B=2, L=4 cho GRPO −0.2, DAPO 0.3, Dr. GRPO 0.15. Ví dụ rewards `[1,0]`, advantage center không chia std `[0.5,-0.5]`, ratio=1 cho Dr. GRPO 0.125. Cả hai ví dụ được kiểm bằng test; README giải thích công thức, mask, mẫu số, nguồn TRL và giới hạn. Chạy `python -m pytest submission/stretch/test_dr_grpo.py -q`.
+
+Tổng kiểm bonus: `python -m pytest submission/stretch -q` → **52 passed**. Đây là tính tay và test CPU trên dữ liệu tổng hợp theo lựa chọn S4 của rubric, chưa train/evaluate Dr. GRPO trên GPU, không tuyên bố cải thiện dev/held-out. Không sửa frozen, verifier C1, prompting, ACCEPTANCE hay protocol đã khóa; không chọn lại threshold. Đã hoàn thiện REPORT/REFLECTION với số liệu thật và khai báo AI. Test CPU bổ sung cũ nằm trong `submission/test_cpu_contracts.py`; cả hai nhóm submission test cần gọi riêng vì testpaths mặc định chỉ có tests và student_tests.
+
+Kiểm sau khi thêm bonus: `python -m pytest -q` đạt 82 passed, 2 skipped (test GPU/CPU trainer tùy chọn thiếu dependency); `python -m pytest submission/test_cpu_contracts.py submission/stretch -q` đạt 77 passed. Tự chấm công khai lại đạt 81/81, không rule violation; CP5 `--with-own` và submit-check đều sẵn sàng nộp. Đã đối chiếu 72 hash frozen với manifest gốc và ba hash đầu vào đã khóa; lịch sử khóa protocol trước held-out giữ nguyên.
 
 Các lệnh xác nhận: `check-run`, `trace --source own`, `check CP3 --with-own`, `check CP4 --with-own`, `hacking --source own --check`, `run.py test`, `evaluate.py --out results/score_public.json`, `check CP5 --with-own`, `submit-check`. Kết quả Auto chính xác xem `results/score_public.json`; điểm Manual do giảng viên đánh giá, không tự nhận đủ điểm. Frozen SHA-256 và allowlist được kiểm trước commit cuối.
 

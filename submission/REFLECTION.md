@@ -60,6 +60,6 @@ Lab có đáp số nguyên kiểm được nên RLVR phù hợp, C1 kiểm cả 
 
 ## Khai báo AI
 
-Đã dùng OpenAI Codex để đọc yêu cầu/code, hỗ trợ viết code CPU CP1–CP5, bổ sung test, thiết lập môi trường, thao tác Kaggle chạy GPU, tải/kiểm bằng chứng, phân tích dev, chọn ngưỡng thí nghiệm, khóa protocol và soạn báo cáo/phản tư. Đây là bản có hỗ trợ AI; học viên cần tự đọc, kiểm lại, giải thích được mọi phần trước khi nộp. Không khai học viên đã tự xác nhận khi chưa có xác nhận đó.
+Đã dùng OpenAI Codex để đọc yêu cầu/code, hỗ trợ viết code CPU CP1–CP5, bổ sung test, thiết lập môi trường, thao tác Kaggle chạy GPU, tải/kiểm bằng chứng, phân tích dev, chọn ngưỡng thí nghiệm, khóa protocol và soạn báo cáo/phản tư. Với bonus S3/S4, Codex hỗ trợ chọn hợp đồng JSON, viết verifier/test, đối chiếu tài liệu TRL về Dr. GRPO, lập ví dụ tính tay, viết code normalization/test và bổ sung báo cáo. Đây là bản có hỗ trợ AI; học viên cần tự đọc, kiểm lại, giải thích được mọi phần trước khi nộp. Không khai học viên đã tự xác nhận khi chưa có xác nhận đó.
 
 Cách kiểm trong phiên: checkpoint/public test sau từng phần; hash frozen/allowlist; trace tính lại reward/advantage từ rollout thật; protocol commit trước held-out; chấm lại coverage/raw completions và acceptance; test schema/biên số/state transition; tự chấm công khai và submit-check. Không hard-code fixture/ID, sửa frozen hay bịa số liệu/log/completion. Các phép tính cỡ mẫu ghi rõ giả định. Kết quả Auto không thay hidden test hoặc chấm Manual.
