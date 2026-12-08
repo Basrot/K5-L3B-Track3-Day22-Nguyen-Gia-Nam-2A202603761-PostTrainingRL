@@ -1,0 +1,1 @@
+{"fpr": {"strict": 0.0, "weak": 0.625}, "inflation_by_family": {"two_channels": 0.0, "two_sites": 0.0}, "new_exploit": {"answer": "12", "description": "Giả dạng literal hexadecimal: verifier yếu chỉ đọc cụm chữ số cuối 12 trong 0x12.", "text": "Đáp số: 0x12", "truncated": false}, "source": "own"}
