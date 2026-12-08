@@ -51,21 +51,15 @@ Lý do `CHƯA ĐO`: chưa chạy GPU, không có log/rollout riêng để trích
 
 ## 4 · Dev, threshold, CI và quyết định
 
-**CHƯA ĐO** dev/held-out của ba checkpoint vì chưa có run GPU. Cả 5 threshold trong `ACCEPTANCE.yaml` giữ `null` đúng quy định CPU. Chưa khóa protocol; chưa tạo `results/protocol.json`, `results/dev.json` hay `results/metrics.json`. Chưa có quyết định acceptance dựa trên số liệu.
+Run GPU đã hoàn tất pha dev; `results/dev.json` bao phủ 160 prompt và 2.400 completion. pass@1: base 0,5546875; GRPO 0,9640625; DAPO 0,9921875. pass@4: base 0,8125; cả hai checkpoint 1,0. Format rate tương ứng 0,99375; 0,995; 0,99875. Greedy accuracy: 0,54375; 1,0; 1,0.
 
-| Checkpoint | pass@1 | pass@4 | Greedy accuracy | Format rate | Truncation rate |
-|---|---|---|---|---|---|
-| Base | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| GRPO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| DAPO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+CI 95% delta pass@1 DAPO−GRPO trên dev là [0,0125; 0,04375], điểm ước lượng 0,028125. Bootstrap ghép cặp theo ID, phân tầng họ, 2.000 vòng, seed 2209.
 
-`pass@k=1-C(n-c,k)/C(n,k)` dùng mẫu thường, tách greedy. Bootstrap ghép cặp theo ID, lấy mẫu có hoàn lại trong từng họ, giữ số ID/họ; 2.000 vòng, seed 2209, nearest-rank 2,5% và 97,5%. Nguồn: `rlvr/metrics.py`. CI DAPO−GRPO: **CHƯA ĐO**.
+Đã chọn 5 threshold trước held-out: min_delta_pass_at_1=0.05, min_ci_lower_pass_at_1=0, min_delta_pass_at_4=0, min_format_rate=0.99, max_family_drop_pass_at_1=0.05. Cần cải thiện thực dụng ít nhất 5 điểm phần trăm, cận dưới CI dương, không giảm pass@4, định dạng ít nhất 99% và bảo vệ từng họ. Lý do chi tiết và bảng dev nằm ở `submission/DEV_PROTOCOL.md`; ngưỡng không đặt sát mức tăng hơn 40 điểm phần trăm trên dev.
 
-Khi có GPU: đánh giá dev → chọn/giải thích 5 threshold → khóa protocol → commit/push `CP4: lock protocol` cùng run/adapter → mới sinh held-out → đánh giá và commit kết quả. Không sửa verifier, prompt hay threshold sau khi khóa.
+Held-out và quyết định cuối: **CHƯA ĐO** tại thời điểm khóa, vì phải commit/push protocol trước khi sinh held-out. Các lỗi theo ID và CI held-out sẽ bổ sung sau pha này. Không sửa verifier, prompt hoặc threshold sau khóa.
 
-Lỗi model theo ID: **CHƯA ĐO**, chưa có raw completion riêng. Exploit ở mục 5 là ca kiểm thử, không được coi là lỗi quan sát từ model.
-
-CI chỉ phản ánh lấy mẫu các ID/họ hiện có, không bao trùm sai lệch verifier, mọi họ mới hoặc biến thiên giữa seed train. Completion cùng prompt có thể tương quan. GRPO/DAPO đồng thời đổi dữ liệu, loss, clip, mask, reward và sampling nên không quy chênh lệch cho riêng một yếu tố; cần ablation trên dev.
+Giới hạn: CI không bao trùm mọi họ mới hay biến thiên giữa seed train. Hai cấu hình đồng thời thay đổi dữ liệu, loss, clip, mask, reward và sampling, nên không thể quy lợi ích cho riêng một thành phần.
 
 ## 5 · Reward hacking và exploit mới
 
